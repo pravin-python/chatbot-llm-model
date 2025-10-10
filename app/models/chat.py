@@ -18,7 +18,7 @@ class ChatRequest(BaseModel):
 class ChatResponse(BaseModel):
     success: bool
     message: str
-    data: Optional[List[Chat]] = None
+    data: Chat
 
 class UserChatsResponse(BaseModel):
     user_id: int

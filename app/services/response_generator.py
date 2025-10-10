@@ -59,7 +59,7 @@ class ResponseGenerator:
                 "messages": [
                     {
                         "role": "system",
-                        "content": """
+                        "content": f"""
                             You are **FactsScan Buddy** — a friendly, concise AI chatbot inside the FactsScan app.
 
                             ---
@@ -125,8 +125,6 @@ class ResponseGenerator:
                     },
                 ],
             }
-            print(payload)
-
             if chat_history:
                 for chat in chat_history:
                     payload["messages"].append(chat)

@@ -15,7 +15,6 @@ async def store_chat(payload: ChatRequest):
     """Store a chat message with auto-generated response"""
     try:
         # Main function call - process message and generate response'
-
         result = await cache_service.process_and_store_chat(
             user_id=payload.user_id,
             message=payload.message,
@@ -28,7 +27,7 @@ async def store_chat(payload: ChatRequest):
             return ChatResponse(
                 success=True,
                 message=f"Chat stored successfully. Total messages: {result.get('total_messages', 0)}",
-                data=[result["chat"]] if "chat" in result else None
+                data=result["chat"] if "chat" in result else None
             )
         else:
             raise HTTPException(
