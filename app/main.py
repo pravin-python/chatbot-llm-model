@@ -3,10 +3,7 @@ from contextlib import asynccontextmanager
 from app.db.base import engine
 from app.routers import chat
 from app.core import logger
-import logging
 
-# Configure logging
-logging.basicConfig(level=logging.INFO)
 logger = logger.get_logger(name="Main")
 
 @asynccontextmanager
