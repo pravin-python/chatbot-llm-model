@@ -164,43 +164,6 @@ Execute the test suite:
 ```bash
 python test.py
 ```
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Please follow these guidelines:
-
-1. **Fork the repository** and create your feature branch:
-   ```bash
-   git checkout -b feature/amazing-feature
-   ```
-
-2. **Make your changes** and commit them:
-   ```bash
-   git commit -m "Add amazing feature"
-   ```
-
-3. **Push to your branch:**
-   ```bash
-   git push origin feature/amazing-feature
-   ```
-
-4. **Open a Pull Request** with a clear description of your changes
-
-### Guidelines
-- Follow PEP 8 coding standards
-- Write clear commit messages
-- Add tests for new features
-- Update documentation as needed
-- For issues or feature requests, use [GitHub Issues](https://github.com/pravin-python/chatbot-llm-model/issues)
-
----
-
-## 📄 License
-
-This project is released under the **MIT License**. See the [LICENSE](LICENSE) file for details.
-
 ---
 
 ## 👤 Owner & Maintainer
