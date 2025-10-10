@@ -140,7 +140,6 @@ class ResponseGenerator:
                     result = response.json()
                     output = result.get("message", {}).get("content", "").strip()
                     if output:
-                        print(output)
                         full_response = output
                     else:
                         print("⚠ Model response में 'message.content' नहीं मिला।")

@@ -35,6 +35,7 @@ class CacheService:
                 product_data_str = product_data_str,
                 customer_data_str = customer_data_str,
             )
+            print(response)
             
             # 3️⃣ Store user message
             async with AsyncSessionLocal() as db:  
