@@ -1,11 +1,8 @@
 import json
 import logging , traceback
-from typing import List, Optional, Union , Any , Dict
-from app.core import redis_manager
+from typing import List
 from datetime import datetime
-from app.config import settings
 from app.services.response_generator import response_generator
-from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 from app.db.base import AsyncSessionLocal
 from app.db.models import ChatLog , ChatRole
@@ -152,31 +149,5 @@ class CacheService:
             logger.error(f"Error retrieving user products: {e}")
             return []
     
-    async def _manage_user_keys(self, cache, user_keys_key: str, product_id: int, user_id: int):
-        """Manage the list of product keys for a user (max 5 products)"""
-        keys_list = await cache.get(user_keys_key)
-        
-        if keys_list:
-            try:
-                keys_list = json.loads(keys_list)
-            except (json.JSONDecodeError, TypeError):
-                keys_list = []
-        else:
-            keys_list = []
-        
-        if product_id not in keys_list:
-            keys_list.append(product_id)
-            
-            # Keep only last 5 products (FIFO)
-            if len(keys_list) > settings.max_products_per_user:
-                oldest_key = keys_list.pop(0)  # Remove first (oldest)
-                await cache.clear(key=f"{user_id}_{oldest_key}")
-                logger.info(f"Removed oldest product {oldest_key} for user {user_id}")
-        
-        await cache.set(
-            user_keys_key, 
-            json.dumps(keys_list), 
-            expire=settings.cache_expire_time
-        )
 
 cache_service = CacheService()

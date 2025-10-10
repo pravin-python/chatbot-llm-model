@@ -1,5 +1,5 @@
 import os
-import logging
+from app.core import logger
 from urllib.parse import quote_plus
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sessionmaker
 from sqlalchemy.orm import declarative_base
@@ -13,14 +13,8 @@ load_dotenv()
 # ---------------------------------------------------------------------
 # Configure logging
 # ---------------------------------------------------------------------
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(message)s",
-    handlers=[
-        logging.FileHandler("database.log"),  # logs saved in database.log
-    ]
-)
-logger = logging.getLogger(__name__)
+
+logger = logger.get_logger(name="DATABASE", filename="database.log")
 
 # ---------------------------------------------------------------------
 # Read values from environment variables
